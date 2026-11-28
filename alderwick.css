@@ -1,0 +1,70 @@
+@charset "UTF-8";
+/* Alderwick – Onlex, responsive Gestaltung V1 */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px;
+  font: 17px/1.5 Georgia, serif;
+  color: #143B36; background: #F1E6D3;
+  display: flex; flex-direction: column; align-items: center;
+  overflow-wrap: anywhere;
+}
+a, a:visited { color: #812637; }
+a:hover, a:active { color: #AD6036; }
+div#kopfbereich, div#eingabeformular, div#eintraege, div#vorschau,
+div#menue_oben, div#menue_unten, address {
+  width: 100%; max-width: 680px; margin: 12px auto;
+  min-width: 0;
+}
+#kopfbereich, #menue_oben, #menue_unten { text-align: center; }
+#kopfbereich h1 { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; }
+#eingabeformular, #eintraege, #vorschau { padding: 20px; }
+#eingabeformular h2 { font-size: 23px; margin: 0 0 16px; }
+form, fieldset { min-width: 0; }
+form > fieldset { margin-bottom: 12px; }
+fieldset fieldset { border-top: 1px solid #B49D75; }
+div.form_duo span.descr { float: none; width: auto; margin: 8px 0 4px; }
+div.form_duo span.input, div.form_duo div.input { margin-left: 0; width: 100%; }
+div.form_mono { padding-left: 0; }
+input, textarea, button, select { font: inherit; color: #143B36; max-width: 100%; }
+input[type=text], input:not([type]), textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid #B49D75;
+  border-radius: 3px; background-color: rgba(255,249,235,.35);
+}
+textarea {
+  display: block; min-height: 168px; resize: vertical;
+  line-height: 28px; padding: 7px 10px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(120,85,40,.2) 27px, rgba(120,85,40,.2) 28px);
+  background-position: 0 7px; background-attachment: local;
+}
+input[type=submit], input[type=button], input[type=reset], button {
+  background: #143B36; color: #F1E6D3; border: 1px solid #B49D75;
+  border-radius: 3px; padding: 8px 13px; margin: 4px; cursor: pointer;
+  white-space: normal;
+}
+:focus-visible { outline: 2px solid #812637; outline-offset: 3px; }
+hr { border: 0; border-top: 1px solid #B49D75; }
+tr.kommentar td.value > div { border: 1px solid #B49D75; background: rgba(255,249,235,.35); width: 95%; }
+/* Desktop: zwei Buchseiten. Nur bei vorhandenem Formular/Eintragsbereich. */
+@media (min-width: 1050px) {
+  body:has(> #kopfbereich):has(> #eingabeformular, > #eintraege) {
+    display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto; align-items: start;
+    column-gap: 5%; row-gap: 0;
+    width: min(100%, 1440px); min-height: min(66.667vw, 960px);
+    padding: clamp(85px, 9vw, 130px) 19% 70px 10%;
+    margin: 0 auto;
+    background: #F1E6D3 url("Antikes%20Buch%20mit%20Feder%20und%20Tinte.png") center top / 100% auto no-repeat;
+  }
+  body > #kopfbereich { grid-column: 1; grid-row: 1; align-self: center; padding: 14px 5px; }
+  body > #menue_oben { grid-column: 1; grid-row: 2; font-size: 17px; margin: 10px auto; }
+  body > #eingabeformular, body > #eintraege { grid-column: 2; grid-row: 1 / span 2; padding: 8px 0; background: rgba(241,230,211,.16); }
+  body:has(> #eingabeformular) > #eintraege { grid-column: 1 / -1; grid-row: 4; background: #F1E6D3; }
+  body > #menue_unten { grid-column: 1 / -1; grid-row: 5; font-size: 17px; background: #F1E6D3; padding: 10px; }
+  body > #vorschau, body > #meldung_fehler, body > #meldung_erfolg, body > #meldung_system, body > address, body > #banner { grid-column: 1 / -1; }
+  body:has(> #vorschau) { display: flex !important; background: #F1E6D3 !important; padding: 24px !important; }
+}
+@media (max-width: 1049px) {
+  #kopfbereich, #eingabeformular, #eintraege, #vorschau { background: #F1E6D3; }
+  body { border: 8px solid #143B36; }
+  #eingabeformular, #eintraege, #vorschau { padding: 12px 4px; }
+}
