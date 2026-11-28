@@ -1,0 +1,109 @@
+@charset "UTF-8";
+/* Alderwick – Onlex, responsive Gestaltung V1 */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px;
+  font: 17px/1.5 Georgia, serif;
+  color: #143B36; background: #F1E6D3;
+  display: flex; flex-direction: column; align-items: center;
+  overflow-wrap: anywhere;
+}
+a, a:visited { color: #812637; }
+a:hover, a:active { color: #AD6036; }
+div#kopfbereich, div#eingabeformular, div#eintraege, div#vorschau,
+div#menue_oben, div#menue_unten, address {
+  width: 100%; max-width: 680px; margin: 12px auto;
+  min-width: 0;
+}
+#kopfbereich, #menue_oben, #menue_unten { text-align: center; }
+#kopfbereich h1 { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; }
+#eingabeformular, #eintraege, #vorschau { padding: 20px; }
+#eingabeformular h2 { font-size: 23px; margin: 0 0 16px; }
+form, fieldset { min-width: 0; }
+form > fieldset { margin-bottom: 12px; }
+fieldset fieldset { border-top: 1px solid #B49D75; }
+div.form_duo span.descr { float: none; width: auto; margin: 8px 0 4px; }
+div.form_duo span.input, div.form_duo div.input { margin-left: 0; width: 100%; }
+div.form_mono { padding-left: 0; }
+input, textarea, button, select { font: inherit; color: #143B36; max-width: 100%; }
+input[type=text], input:not([type]), textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid #B49D75;
+  border-radius: 3px; background-color: rgba(255,249,235,.35);
+}
+textarea {
+  display: block; min-height: 168px; resize: vertical;
+  line-height: 28px; padding: 7px 10px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(120,85,40,.2) 27px, rgba(120,85,40,.2) 28px);
+  background-position: 0 7px; background-attachment: local;
+}
+input[type=submit], input[type=button], input[type=reset], button {
+  background: #143B36; color: #F1E6D3; border: 1px solid #B49D75;
+  border-radius: 3px; padding: 8px 13px; margin: 4px; cursor: pointer;
+  white-space: normal;
+}
+:focus-visible { outline: 2px solid #812637; outline-offset: 3px; }
+hr { border: 0; border-top: 1px solid #B49D75; }
+tr.kommentar td.value > div { border: 1px solid #B49D75; background: rgba(255,249,235,.35); width: 95%; }
+
+#vorschau table, #eintraege table { width: 100%; table-layout: auto; }
+#vorschau td.key, #eintraege td.key { width: 6em; min-width: 5em; white-space: nowrap; overflow-wrap: normal; word-break: normal; vertical-align: top; }
+#vorschau td.value, #eintraege td.value { width: auto; overflow-wrap: anywhere; word-break: normal; vertical-align: top; }
+#vorschau tr.eingabe td.key, #eintraege tr.eingabe td.key { padding-right: .5em; }
+
+input[type=text], input:not([type]), textarea { background-color: rgba(255,249,235,.20) !important; }
+@media (max-width: 600px) {
+  #vorschau table, #eintraege table, #vorschau tbody, #eintraege tbody, #vorschau tr, #eintraege tr, #vorschau td, #eintraege td { display: block; width: 100%; }
+  #vorschau td.key, #eintraege td.key { width: auto; min-width: 0; }
+  #vorschau td.value, #eintraege td.value { padding-left: 0; }
+}
+
+/* V4: navigation only once; keep provider attribution visible. */
+body > #banner:empty, #kopfbereich h1:empty, #kopfbereich p:empty,
+body > hr, body > br { display: none !important; }
+#kopfbereich ul { padding: 0; }
+#menue_oben, #menue_unten { font-size: 17px; text-align: center; }
+body:has(> #menue_oben) > #menue_unten { display: none !important; }
+body:has(> #vorschau) > #kopfbereich { display: none !important; }
+#meldung_system, #meldung_erfolg, #meldung_fehler {
+  width: 100%; max-width: 680px; margin: 0 auto 14px;
+  padding: 12px 16px; color: #143B36 !important;
+  background: #F1E6D3 !important; border: 1px solid #B49D75 !important;
+  border-radius: 4px;
+}
+#meldung_fehler { border-color: #812637 !important; }
+#meldung_system div, #meldung_erfolg div, #meldung_fehler div { width: 100% !important; color: #143B36 !important; }
+#meldung_system h1, #meldung_erfolg h1, #meldung_fehler h1 { font-size: 1.15em; }
+body > address { background: #F1E6D3; color: #143B36; padding: 12px; font-size: 14px; text-align: center; margin: 0 auto !important; }
+address br { display: none; }
+#eingabeformular, #eintraege, #vorschau { background: transparent; }
+#eintraege #indexleiste_oben, #eintraege #indexleiste_unten { margin: 12px 0; }
+@media (min-width: 1050px) {
+  body:has(> #eingabeformular, > #eintraege, > #vorschau) {
+    display: grid; position: relative; isolation: isolate;
+    width: min(100%, 1440px); margin: 0 auto;
+    min-height: min(76vw, 1080px);
+    padding: clamp(100px, 10vw, 145px) 20% 0 12%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    column-gap: 12%; row-gap: 18px; align-items: start;
+    background: #F1E6D3;
+  }
+  body:has(> #eingabeformular, > #eintraege, > #vorschau)::before {
+    content: ''; position: absolute; inset: 0 0 80px;
+    background: url("Antikes%20Buch%20mit%20Feder%20und%20Tinte.png") center / 100% 100% no-repeat;
+    z-index: -1; pointer-events: none;
+  }
+  body > #meldung_system, body > #meldung_erfolg, body > #meldung_fehler { grid-column: 1 / -1; grid-row: 1; }
+  body > #kopfbereich { grid-column: 1; grid-row: 2; margin: 0 auto; padding: 12px 0; text-align: center; }
+  body > #menue_oben, body > #menue_unten { grid-column: 1; grid-row: 3; margin: 0 auto; align-self: start; padding: 10px 0; background: transparent; }
+  body > #eingabeformular, body > #eintraege { grid-column: 2; grid-row: 2 / span 2; margin: 0 auto; padding: 8px 0 24px; }
+  body:has(> #eingabeformular) > #eintraege { grid-column: 1 / -1; grid-row: 4; padding: 20px; background: #F1E6D3; }
+  body:has(> #vorschau) > #vorschau { grid-column: 1; grid-row: 2; margin: 0 auto; padding: 8px 0; }
+  body:has(> #vorschau) > #eingabeformular { grid-column: 2; grid-row: 2 / span 2; }
+  body > address { grid-column: 1 / -1; grid-row: 5; min-height: 80px; padding-top: 24px; }
+  body > #banner:not(:empty) { grid-column: 1 / -1; }
+}
+@media (max-width: 1049px) {
+  body { border: 8px solid #143B36; }
+  #eingabeformular, #eintraege, #vorschau { padding: 12px 4px; }
+}
